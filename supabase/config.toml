@@ -1,0 +1,4 @@
+project_id = "access-monitor"
+
+[functions.track]
+verify_jwt = false
