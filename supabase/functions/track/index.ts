@@ -18,11 +18,10 @@ function reply(status: number, body: Record<string, unknown>) {
 }
 
 function getClientIp(req: Request): string | null {
+  // Prefer an address supplied by the hosting proxy. Do not trust a client-supplied
+  // X-Forwarded-For value as the visitor's identity because it can be spoofed.
   const direct = req.headers.get("cf-connecting-ip") || req.headers.get("x-real-ip");
-  if (direct && direct.trim()) return direct.trim();
-  const forwarded = req.headers.get("x-forwarded-for");
-  if (forwarded) return forwarded.split(",")[0].trim() || null;
-  return null;
+  return direct && direct.trim() ? direct.trim() : null;
 }
 
 function maskIp(ip: string | null): string | null {
